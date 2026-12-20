@@ -1,0 +1,4 @@
+# Falsas alarmas de gitleaks revisadas el 20-dic-2026 (no son secretos reales):
+# textos de ejemplo, datos de prueba, claves públicas por diseño o código de terceros.
+# Una huella por línea. Ver .github/seguridad/LEEME.md
+c59f070ded65fe672fbfc49f4df117dbd0eee20a:docs/GUIA.md:curl-auth-header:90

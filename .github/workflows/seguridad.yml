@@ -1,0 +1,49 @@
+# Revisión de seguridad automática en cada cambio.
+#   - gitleaks: contraseñas, claves o tokens olvidados en el código (todo el historial).
+#   - Trivy: librerías con fallos de seguridad conocidos y configuraciones peligrosas.
+# Ajustes en .github/seguridad/ajustes.env y versiones en .github/seguridad/versiones.env.
+# Explicación completa: .github/seguridad/LEEME.md
+name: Seguridad
+
+on:
+  push:
+    branches: [main, 'version/**']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * 1'   # cada lunes 6:17 am (Panamá), por si sale un fallo nuevo en una librería
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seguridad-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secretos:
+    name: Secretos (gitleaks, todo el historial)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Instalar gitleaks (versión fija y huella verificada)
+        run: bash .github/seguridad/instalar.sh gitleaks
+      - name: Buscar contraseñas y claves
+        run: bash .github/seguridad/gitleaks.sh
+
+  dependencias:
+    name: Librerías y configuración (Trivy)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar Trivy (versión fija y huella verificada)
+        run: bash .github/seguridad/instalar.sh trivy
+      - name: Revisar librerías y configuración
+        run: bash .github/seguridad/trivy.sh
