@@ -50,3 +50,8 @@ Todo se cambia en `.github/seguridad/ajustes.env`:
 ## Límite que hay que saber
 
 En firmware de Arduino/ESP32, Trivy no ve las librerías de Arduino (no tienen lista de dependencias que leer). Ahí lo que más ayuda es gitleaks: contraseñas de wifi, claves de servidor y tokens dentro del `.ino`.
+
+## Reglas propias y falsas alarmas
+
+- `.gitleaks.toml` (raíz): usa todas las reglas de fábrica de gitleaks y suma dos propias: **contraseña de WiFi escrita en el firmware** y **contraseña dentro de una cadena de conexión a base de datos** (web.config, .env…). Las de fábrica no detectan bien esos dos casos.
+- `.gitleaksignore` (raíz, si existe): huellas de falsas alarmas revisadas el 20-dic-2026 (textos de ejemplo, datos de prueba, claves públicas por diseño, código de terceros). Si se añade una, poner encima un comentario con el porqué.

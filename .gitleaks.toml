@@ -1,0 +1,21 @@
+# Reglas de gitleaks para este repo: las de fábrica + dos propias.
+# Explicación: .github/seguridad/LEEME.md
+title = "gitleaks: reglas de fábrica + propias"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "wifi-password-en-codigo"
+description = "Contraseña de WiFi escrita en el código (firmware)"
+regex = '''(?i)\b(?:wifi_?pass(?:word)?|wifi_?psk|wlan_?pass(?:word)?|sta_?pass(?:word)?)\b\s*(?:\[\s*\d*\s*\])?\s*=\s*"([^"]{8,63})"'''
+secretGroup = 1
+keywords = ["wifi", "wlan", "sta_pass", "stapass"]
+
+[[rules]]
+id = "password-en-cadena-de-conexion"
+description = "Contraseña dentro de una cadena de conexión a base de datos (archivos de configuración)"
+regex = '''(?i)\b(?:password|pwd)\s*=\s*([^;"'\s<>{}$%]{4,})\s*[;"]'''
+secretGroup = 1
+path = '''(?i)\.(config|ini|xml|properties|env|json|ya?ml)$'''
+keywords = ["password", "pwd"]
