@@ -181,3 +181,19 @@ By default, just the metadata of the media is stored in the local database. The 
 - **WhatsApp Out of Sync**: If your WhatsApp messages get out of sync with the bridge, delete both database files (`whatsapp-bridge/store/messages.db` and `whatsapp-bridge/store/whatsapp.db`) and restart the bridge to re-authenticate.
 
 For additional Claude Desktop integration troubleshooting, see the [MCP documentation](https://modelcontextprotocol.io/quickstart/server#claude-for-desktop-integration-issues). The documentation includes helpful tips for checking logs and resolving common issues.
+
+
+## Revisión de seguridad automática (gitleaks y Trivy)
+
+*Añadido el 20 de diciembre de 2026.*
+
+**Qué cambió:** en cada cambio que se sube, GitHub revisa este repo solo con dos herramientas gratuitas:
+- **gitleaks**: busca contraseñas, claves o tokens escritos en el código, en todo el historial.
+- **Trivy**: busca librerías con fallos de seguridad conocidos y configuraciones peligrosas (Dockerfile, docker-compose…).
+También corre cada lunes a las 6:17 am (Panamá) y a mano desde *Actions → Seguridad → Run workflow*. El resultado sale en español en el resumen de cada ejecución; el valor de una contraseña nunca se muestra.
+
+**Por qué:** para que una contraseña olvidada en el código o una librería con un fallo conocido se vean el mismo día, sin depender de que alguien se acuerde de revisar.
+
+**Pregunta y respuesta:** Juan preguntó si ya teníamos gitleaks y Trivy; se le propuso revisar los repos y dejarlos puestos para que revisen solos cada cambio. Respuesta de Juan (20-dic-2026): «Sí, por favor, déjalos listos en todos los software que estamos desarrollando».
+
+**Dónde se ajusta:** `.github/seguridad/ajustes.env` (qué bloquea y qué solo avisa) y `.github/seguridad/versiones.env` (versiones fijas con huella verificada). Explicación completa y qué hacer si sale en rojo: [`.github/seguridad/LEEME.md`](.github/seguridad/LEEME.md).
